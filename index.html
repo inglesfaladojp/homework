@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English for Democracy & Human Rights — B1 Professional Skills</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --cream: #f5f0e8;
+    --sage: #4a7c6f;
+    --sage-light: #6aaa9a;
+    --amber: #c97d34;
+    --amber-light: #f0a04b;
+    --rust: #b5411e;
+    --rust-light: #e05c35;
+    --slate: #2d3a4a;
+    --mist: #e8edf2;
+    --correct: #2e7d5e;
+    --wrong: #b5411e;
+    --correct-bg: #d4edda;
+    --wrong-bg: #f8d7da;
+    --tab-h: 3.5rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 2.5rem 2rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 2px solid rgba(245,240,232,.12);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 2px solid rgba(245,240,232,.08);
+  }
+  .header-tag {
+    font-size: .72rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    margin-bottom: .6rem;
+  }
+  header h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 640px;
+    position: relative;
+    z-index: 1;
+  }
+  header p {
+    margin-top: .7rem;
+    font-size: .9rem;
+    opacity: .7;
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+  }
+  .level-badge {
+    display: inline-block;
+    background: var(--amber);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .25rem .65rem;
+    border-radius: 2rem;
+    margin-top: 1rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── TABS ── */
+  .tabs-wrapper {
+    background: var(--ink);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--amber);
+  }
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    height: var(--tab-h);
+    padding: 0 1.4rem;
+    background: transparent;
+    border: none;
+    color: rgba(245,240,232,.55);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: color .2s, border-bottom .2s;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -3px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .tab-btn:hover { color: var(--cream); }
+  .tab-btn.active {
+    color: var(--amber-light);
+    border-bottom-color: var(--amber-light);
+  }
+  .tab-icon { font-size: 1.1rem; }
+
+  /* ── CONTENT AREA ── */
+  .content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── SECTION HEADINGS ── */
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: .4rem;
+  }
+  .section-subtitle {
+    font-size: .88rem;
+    color: var(--slate);
+    opacity: .75;
+    margin-bottom: 2rem;
+    line-height: 1.5;
+  }
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, var(--amber), transparent);
+    margin: 2.2rem 0;
+  }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.6rem;
+    box-shadow: 0 2px 12px rgba(26,26,46,.07);
+    margin-bottom: 1.2rem;
+  }
+  .card-label {
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: .6rem;
+  }
+  .card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: .5rem;
+    color: var(--ink);
+  }
+  .card p, .card li { font-size: .9rem; line-height: 1.65; color: var(--slate); }
+  .card ul { padding-left: 1.1rem; }
+  .card ul li { margin-bottom: .3rem; }
+
+  /* ── ROLE PLAY CARDS ── */
+  .roleplay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .rp-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 12px rgba(26,26,46,.07);
+    border-top: 4px solid var(--sage);
+    transition: transform .2s;
+  }
+  .rp-card:nth-child(2n) { border-top-color: var(--amber); }
+  .rp-card:nth-child(3n) { border-top-color: var(--rust); }
+  .rp-card:hover { transform: translateY(-3px); }
+  .rp-role { font-size: .7rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sage); margin-bottom: .4rem; }
+  .rp-card:nth-child(2n) .rp-role { color: var(--amber); }
+  .rp-card:nth-child(3n) .rp-role { color: var(--rust); }
+  .rp-card h4 { font-family: 'Fraunces', serif; font-size: 1rem; font-weight: 600; margin-bottom: .5rem; }
+  .rp-card p { font-size: .83rem; line-height: 1.6; color: var(--slate); }
+  .rp-card .goal { margin-top: .8rem; font-size: .78rem; font-weight: 600; color: var(--ink); }
+  .rp-card .goal span { font-weight: 400; color: var(--slate); }
+
+  /* ── QUESTION LIST ── */
+  .q-list { list-style: none; padding: 0; }
+  .q-list li {
+    background: #fff;
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: .7rem;
+    font-size: .9rem;
+    line-height: 1.6;
+    color: var(--slate);
+    border-left: 3px solid var(--sage-light);
+    box-shadow: 0 1px 6px rgba(26,26,46,.05);
+    display: flex;
+    gap: .8rem;
+    align-items: flex-start;
+  }
+  .q-num { font-weight: 700; color: var(--sage); min-width: 1.4rem; }
+
+  /* ── TRANSCRIPT ── */
+  .transcript-box {
+    background: var(--slate);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 1.8rem;
+    font-size: .87rem;
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+  .transcript-box .speaker {
+    font-weight: 700;
+    color: var(--amber-light);
+    margin-top: 1.1rem;
+    display: block;
+  }
+  .transcript-box .speaker:first-child { margin-top: 0; }
+  .audio-bar {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    background: #fff;
+    border-radius: 8px;
+    padding: .9rem 1.2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 6px rgba(26,26,46,.06);
+  }
+  .play-btn {
+    width: 40px; height: 40px;
+    background: var(--sage);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: background .2s;
+  }
+  .play-btn:hover { background: var(--sage-light); }
+  .audio-label { font-size: .82rem; color: var(--slate); }
+  .audio-label strong { display: block; font-size: .9rem; color: var(--ink); margin-bottom: .15rem; }
+
+  /* ── GAP FILL ── */
+  .gap-fill-text {
+    background: var(--mist);
+    border-radius: 10px;
+    padding: 1.5rem;
+    font-size: .92rem;
+    line-height: 2.2;
+    margin-bottom: 1.2rem;
+  }
+  .gap {
+    display: inline-block;
+    border: none;
+    border-bottom: 2px solid var(--amber);
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .9rem;
+    width: 120px;
+    padding: .15rem .4rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .2s;
+  }
+  .gap:focus { border-color: var(--sage); }
+  .gap.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); }
+  .gap.wrong { border-color: var(--wrong); background: var(--wrong-bg); color: var(--wrong); }
+  .wordbank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-bottom: 1.2rem;
+  }
+  .wordbank-chip {
+    background: var(--ink);
+    color: var(--cream);
+    font-size: .78rem;
+    padding: .3rem .75rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    letter-spacing: .03em;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+    user-select: none;
+  }
+  .wordbank-chip:hover { background: var(--sage); transform: scale(1.04); }
+  .wordbank-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: .4rem; display: block; }
+
+  /* ── MCQ ── */
+  .mcq-item { margin-bottom: 1.8rem; }
+  .mcq-q {
+    font-size: .92rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: .8rem;
+    line-height: 1.5;
+  }
+  .mcq-q .q-label { color: var(--amber); }
+  .mcq-options { display: flex; flex-direction: column; gap: .45rem; }
+  .mcq-option {
+    display: flex;
+    align-items: flex-start;
+    gap: .7rem;
+    background: var(--mist);
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    cursor: pointer;
+    font-size: .88rem;
+    line-height: 1.5;
+    color: var(--slate);
+    transition: border-color .2s, background .2s;
+  }
+  .mcq-option:hover { border-color: var(--sage-light); background: #fff; }
+  .mcq-option.selected { border-color: var(--sage); background: #fff; }
+  .mcq-option.correct-ans { border-color: var(--correct) !important; background: var(--correct-bg) !important; color: var(--correct) !important; font-weight: 500; }
+  .mcq-option.wrong-ans { border-color: var(--wrong) !important; background: var(--wrong-bg) !important; color: var(--wrong) !important; }
+  .mcq-option.dimmed { opacity: .45; pointer-events: none; }
+  .opt-letter { font-weight: 700; color: var(--amber); flex-shrink: 0; }
+  .mcq-option.correct-ans .opt-letter { color: var(--correct); }
+  .mcq-option.wrong-ans .opt-letter { color: var(--wrong); }
+  .mcq-feedback { font-size: .8rem; margin-top: .5rem; padding: .4rem .8rem; border-radius: 6px; display: none; }
+  .mcq-feedback.show { display: block; }
+  .mcq-feedback.ok { background: var(--correct-bg); color: var(--correct); }
+  .mcq-feedback.no { background: var(--wrong-bg); color: var(--wrong); }
+
+  /* ── ARTICLE ── */
+  .article-body {
+    font-size: .9rem;
+    line-height: 1.8;
+    color: var(--slate);
+  }
+  .article-body p { margin-bottom: 1rem; }
+  .article-body .highlight {
+    background: linear-gradient(120deg, rgba(201,125,52,.15), rgba(201,125,52,.05));
+    padding: .1rem .3rem;
+    border-radius: 3px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .glossary {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 1.4rem;
+    margin: 1.5rem 0;
+  }
+  .glossary h4 { font-family: 'Fraunces', serif; font-size: 1rem; margin-bottom: .8rem; color: var(--amber-light); }
+  .glossary dl { display: grid; grid-template-columns: auto 1fr; gap: .3rem .8rem; font-size: .82rem; }
+  .glossary dt { font-weight: 600; color: var(--amber-light); }
+  .glossary dd { color: rgba(245,240,232,.8); }
+
+  /* ── WRITING ── */
+  .scenario-box {
+    background: linear-gradient(135deg, var(--ink), var(--slate));
+    color: var(--cream);
+    border-radius: 12px;
+    padding: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .scenario-box .s-label { font-size: .68rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--amber-light); margin-bottom: .8rem; }
+  .scenario-box h3 { font-family: 'Fraunces', serif; font-size: 1.2rem; margin-bottom: .8rem; }
+  .scenario-box p { font-size: .88rem; line-height: 1.7; opacity: .85; }
+  .scenario-box ul { padding-left: 1.1rem; margin-top: .6rem; }
+  .scenario-box ul li { font-size: .85rem; line-height: 1.65; opacity: .82; margin-bottom: .25rem; }
+  .email-template {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(26,26,46,.08);
+    overflow: hidden;
+  }
+  .email-header-bar {
+    background: var(--mist);
+    padding: 1rem 1.4rem;
+    border-bottom: 1px solid #dde3ea;
+  }
+  .email-field {
+    display: flex;
+    gap: .5rem;
+    font-size: .83rem;
+    margin-bottom: .3rem;
+    align-items: flex-start;
+  }
+  .email-field:last-child { margin-bottom: 0; }
+  .email-field label { font-weight: 600; color: var(--ink); min-width: 48px; }
+  .email-field input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .83rem;
+    color: var(--slate);
+    outline: none;
+    border-bottom: 1px solid #dde3ea;
+    padding: .1rem .2rem;
+  }
+  .email-body-area {
+    padding: 1.2rem 1.4rem;
+  }
+  .email-body-area textarea {
+    width: 100%;
+    min-height: 280px;
+    border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    line-height: 1.8;
+    color: var(--slate);
+    resize: vertical;
+    outline: none;
+    background: transparent;
+  }
+  .phrase-bank {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.4rem;
+    box-shadow: 0 2px 12px rgba(26,26,46,.06);
+    margin-bottom: 1.5rem;
+  }
+  .phrase-bank h4 { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-bottom: .9rem; }
+  .phrase-cat { margin-bottom: .8rem; }
+  .phrase-cat h5 { font-size: .78rem; font-weight: 600; color: var(--ink); margin-bottom: .4rem; }
+  .phrase-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .phrase-chip {
+    background: var(--mist);
+    border-radius: 20px;
+    padding: .28rem .7rem;
+    font-size: .77rem;
+    color: var(--slate);
+    cursor: pointer;
+    transition: background .2s;
+    border: 1px solid #dde3ea;
+  }
+  .phrase-chip:hover { background: var(--sage); color: #fff; }
+
+  /* ── CHECK BUTTON ── */
+  .check-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    background: var(--sage);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: .7rem 1.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .88rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: .5rem;
+    transition: background .2s, transform .1s;
+  }
+  .check-btn:hover { background: var(--sage-light); transform: translateY(-1px); }
+  .check-btn:active { transform: translateY(0); }
+  .reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    background: transparent;
+    color: var(--slate);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: .65rem 1.2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: .85rem;
+    cursor: pointer;
+    margin-top: .5rem;
+    margin-left: .5rem;
+    transition: border-color .2s;
+  }
+  .reset-btn:hover { border-color: var(--rust); color: var(--rust); }
+
+  /* ── SCORE ── */
+  .score-box {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 10px;
+    padding: 1rem 1.4rem;
+    margin-top: 1rem;
+    display: none;
+    align-items: center;
+    gap: 1rem;
+  }
+  .score-box.show { display: flex; }
+  .score-num { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 700; color: var(--amber-light); }
+  .score-label { font-size: .82rem; opacity: .75; }
+
+  /* ── INFO CHIPS ── */
+  .info-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+  .chip {
+    background: var(--ink);
+    color: var(--cream);
+    font-size: .72rem;
+    padding: .25rem .7rem;
+    border-radius: 2rem;
+    letter-spacing: .05em;
+  }
+  .chip.green { background: var(--sage); }
+  .chip.amber { background: var(--amber); }
+
+  @media (max-width: 600px) {
+    .content { padding: 1.5rem 1rem 3rem; }
+    .roleplay-grid { grid-template-columns: 1fr; }
+    .section-title { font-size: 1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">Professional English Development</div>
+  <h1>English for Democracy &amp; Human Rights Work</h1>
+  <p>Simulation-based exercises grounded in NGO practice — racial equity, institutional advocacy, and civil society strategy.</p>
+  <span class="level-badge">CEFR B1 · Intermediate Professional</span>
+</header>
+
+<div class="tabs-wrapper">
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" onclick="showTab('speaking', this)">
+      <span class="tab-icon">🎙️</span> Speaking
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('listening', this)">
+      <span class="tab-icon">🎧</span> Listening
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('reading', this)">
+      <span class="tab-icon">📄</span> Reading &amp; Vocab
+    </button>
+    <button class="tab-btn" role="tab" onclick="showTab('writing', this)">
+      <span class="tab-icon">✍️</span> Writing
+    </button>
+  </nav>
+</div>
+
+<main class="content">
+
+  <!-- ════════════ SPEAKING ════════════ -->
+  <section id="speaking" class="tab-panel active">
+    <h2 class="section-title">Speaking Practice</h2>
+    <p class="section-subtitle">Role-play scenarios and discussion questions drawn from real NGO contexts. Practise English in situations you actually face at <em>Pacto pela Democracia</em> and similar organisations.</p>
+
+    <div class="info-chips">
+      <span class="chip amber">Role-play Cards</span>
+      <span class="chip">Discussion Questions</span>
+      <span class="chip green">15–25 min activity</span>
+    </div>
+
+    <h3 style="font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:1rem; color:var(--ink);">Part A — Role-Play Cards</h3>
+    <p style="font-size:.85rem; color:var(--slate); margin-bottom:1rem; line-height:1.6;">Work with a partner. Each card gives you a scenario, a role, and a communication goal. Take turns switching roles after each round.</p>
+
+    <div class="roleplay-grid">
+
+      <div class="rp-card">
+        <div class="rp-role">Card 1 · Campaign Planning</div>
+        <h4>Launching a Racial Literacy Campaign</h4>
+        <p><strong>Situation:</strong> Your NGO is launching an awareness campaign on structural racism in the justice system. You need to pitch it to an international partner who is unfamiliar with the Brazilian context.</p>
+        <p class="goal">Your goal: <span>Explain the concept of "racial literacy" (letramento racial) clearly and persuade the partner to co-fund the campaign.</span></p>
+        <p style="margin-top:.7rem; font-size:.78rem; color:var(--sage); font-weight:600;">Key language: "The data shows that…", "This is relevant because…", "Our main objective is to…"</p>
+      </div>
+
+      <div class="rp-card">
+        <div class="rp-role">Card 2 · Accountability Meeting</div>
+        <h4>Reporting to a Funder</h4>
+        <p><strong>Situation:</strong> You are presenting your NGO's quarterly report to a European foundation. Results were mixed — one indicator was not met due to government delays.</p>
+        <p class="goal">Your goal: <span>Present achievements honestly, explain the obstacle diplomatically, and propose corrective actions for next quarter.</span></p>
+        <p style="margin-top:.7rem; font-size:.78rem; color:var(--amber); font-weight:600;">Key language: "Although we did not fully achieve…", "The primary challenge was…", "Going forward, we plan to…"</p>
+      </div>
+
+      <div class="rp-card">
+        <div class="rp-role">Card 3 · Problem-Solving</div>
+        <h4>Internal Team Conflict</h4>
+        <p><strong>Situation:</strong> Two team members disagree on advocacy strategy: one wants to focus on institutional lobbying (STF nominations), the other on grassroots community mobilisation.</p>
+        <p class="goal">Your goal: <span>As team leader, facilitate the discussion in English (for an international observer), acknowledge both views, and reach a working compromise.</span></p>
+        <p style="margin-top:.7rem; font-size:.78rem; color:var(--rust); font-weight:600;">Key language: "Both perspectives are valid…", "Could we consider a combined approach?", "What are the risks if we…?"</p>
+      </div>
+
+      <div class="rp-card">
+        <div class="rp-role">Card 4 · Social Accountability</div>
+        <h4>Community Consultation Meeting</h4>
+        <p><strong>Situation:</strong> Your NGO is running a community consultation about a new digital racial literacy tool ("Deb" AI model). Community members raise concerns about data privacy and accessibility.</p>
+        <p class="goal">Your goal: <span>Listen actively, acknowledge concerns, explain the safeguards in place, and collect feedback in a structured way.</span></p>
+        <p style="margin-top:.7rem; font-size:.78rem; color:var(--sage); font-weight:600;">Key language: "That's an important point…", "We have put measures in place to…", "Could you tell us more about…?"</p>
+      </div>
+
+      <div class="rp-card">
+        <div class="rp-role">Card 5 · Advocacy</div>
+        <h4>Press Interview on Racial Violence Statistics</h4>
+        <p><strong>Situation:</strong> You are being interviewed by an English-speaking journalist about the statistic that "one young Black person is killed every 23 minutes in Brazil."</p>
+        <p class="goal">Your goal: <span>Contextualise the data, connect it to institutional racism, and call for specific policy action — without sounding aggressive or losing credibility.</span></p>
+        <p style="margin-top:.7rem; font-size:.78rem; color:var(--amber); font-weight:600;">Key language: "These figures reflect a systemic pattern…", "The root cause is…", "We are calling on authorities to…"</p>
+      </div>
+
+      <div class="rp-card">
+        <div class="rp-role">Card 6 · Strategic Planning</div>
+        <h4>"From Ally to Co-responsible"</h4>
+        <p><strong>Situation:</strong> You are facilitating a workshop for corporate partners to move from passive allyship to active co-responsibility in racial equity. One participant says: "We already have a diversity policy — isn't that enough?"</p>
+        <p class="goal">Your goal: <span>Respectfully challenge the assumption, introduce the concept of co-responsibility, and suggest three concrete next steps.</span></p>
+        <p style="margin-top:.7rem; font-size:.78rem; color:var(--rust); font-weight:600;">Key language: "A policy is a starting point, but…", "Co-responsibility means taking ownership of…", "One concrete step could be…"</p>
+      </div>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:1rem; color:var(--ink);">Part B — Discussion Questions</h3>
+    <p style="font-size:.85rem; color:var(--slate); margin-bottom:1rem; line-height:1.6;">Use these questions for pair or group discussions. Aim for answers of at least 3–4 sentences. Support your ideas with evidence or examples.</p>
+
+    <ul class="q-list">
+      <li><span class="q-num">1.</span> The document describes Brazilian democracy as being in "metastasis." What does this metaphor suggest? Do you think it is accurate? Why or why not?</li>
+      <li><span class="q-num">2.</span> According to Guimarães, the concept of "racial democracy" was originally used as an <em>ideal</em>, not a myth. How did this change after 1964? What caused the shift?</li>
+      <li><span class="q-num">3.</span> What is the difference between "allyship" and "co-responsibility" in the context of racial justice advocacy? Give a practical example from an NGO context.</li>
+      <li><span class="q-num">4.</span> The infographic shows that only 0.4% of top executive positions are held by Black women in Brazil. What structural barriers does the text identify as causes? Which do you think is hardest to overcome?</li>
+      <li><span class="q-num">5.</span> How can technology — like the "Deb" AI model mentioned in the document — support racial literacy? What risks should NGOs consider?</li>
+      <li><span class="q-num">6.</span> The text argues that "a democracy built on a myth is inherently susceptible to autocratization." Do you agree? Can you think of other historical examples where this has happened?</li>
+      <li><span class="q-num">7.</span> What role should the private sector play in achieving racial justice, according to the document? Do you think this is realistic? Why?</li>
+      <li><span class="q-num">8.</span> If you were advising the <em>Pacto pela Democracia</em> team, what would be your top three advocacy priorities for the next year? Justify your choices.</li>
+    </ul>
+  </section>
+
+  <!-- ════════════ LISTENING ════════════ -->
+  <section id="listening" class="tab-panel">
+    <h2 class="section-title">Listening Practice</h2>
+    <p class="section-subtitle">Read the transcript of a fictional NGO committee meeting and complete the gap-fill exercises below. The vocabulary and themes are drawn directly from your field.</p>
+
+    <div class="info-chips">
+      <span class="chip amber">Audio Transcript</span>
+      <span class="chip">Gap-fill Exercise</span>
+      <span class="chip green">B1 Level</span>
+    </div>
+
+    <div class="audio-bar">
+      <button class="play-btn" title="Simulated audio">▶</button>
+      <div class="audio-label">
+        <strong>Committee Meeting — Advocacy Strategy Review (Q3)</strong>
+        Fictional transcript · Read aloud or use text-to-speech for listening practice
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">How to use this transcript</div>
+      <p>Read the transcript first for general understanding. Then scroll down to the gap-fill exercise, where key terms have been removed. Try to fill in the gaps <em>without</em> looking back at the transcript. Use the word bank if you need help.</p>
+    </div>
+
+    <div class="transcript-box">
+      <span class="speaker">FLÁVIA (Executive Director):</span>
+      Good morning, everyone. Thank you for joining our quarterly advocacy review. Today we need to assess our progress on three fronts: institutional representation, our racial literacy programme, and coalition building with corporate partners. Let's start with institutional representation. Rafael, what's the update?
+      <br><br>
+      <span class="speaker">RAFAEL (Advocacy Lead):</span>
+      Thanks, Flávia. As you know, our core argument is that without adequate representation in key decision-making bodies — including the Supreme Court — we will continue to see a significant democratic deficit. The data is sobering: over fifty-six percent of the population identifies as Black, Pardo, or Indigenous, yet representation at the highest levels remains critically low. This is not just a question of fairness — it is a question of institutional legitimacy.
+      <br><br>
+      <span class="speaker">NATÁLIA (Research Coordinator):</span>
+      I'd like to add a point on the economic dimension. Our latest report confirms what we call the "waste of talents" — the systematic exclusion of qualified Black professionals from leadership roles. This exclusion is maintained not through formal barriers, but through what we term "relational competence" — that is, access based on elite social networks rather than technical ability. The result is a glass ceiling that affirmative action in universities alone cannot dismantle.
+      <br><br>
+      <span class="speaker">FLÁVIA:</span>
+      Exactly. And this brings us to the literacy programme. Our digital tool has already reached over three thousand users in the first month. What we are finding is that institutional leaders are much more willing to engage with sensitive questions about race and affirmative action in a private, digital environment than in public forums. This is the key value of a frugal technology approach.
+      <br><br>
+      <span class="speaker">RAFAEL:</span>
+      On the coalition side, I want to raise a concern. Several of our corporate partners still frame their engagement as "allyship" — which, as we have discussed before, is insufficient. We need to move them toward what we are now calling "co-responsibility." That means they do not just endorse our campaigns — they actively restructure their own hiring pipelines, budget allocations, and governance. This is a significant ask, and we need to develop a compelling, evidence-based argument to make it.
+      <br><br>
+      <span class="speaker">NATÁLIA:</span>
+      One more point before we close: we must not overlook the social contract dimension. When the State is perceived by the majority of the population as a source of lethal threat rather than a guarantor of rights, the rule of law loses legitimacy. Our advocacy must make this visible to policymakers who are, frankly, insulated from that reality.
+      <br><br>
+      <span class="speaker">FLÁVIA:</span>
+      Well said. Let's break into working groups and reconvene in thirty minutes with our updated action plans. Thank you all.
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:.5rem;">Gap-Fill Exercise</h3>
+    <p style="font-size:.85rem; color:var(--slate); margin-bottom:1.2rem; line-height:1.6;">Fill in the blanks with the correct word from the word bank below. Click a word in the bank to copy it, then type it in the correct gap.</p>
+
+    <span class="wordbank-label">Word Bank — click to highlight</span>
+    <div class="wordbank" id="wordbank">
+      <span class="wordbank-chip" onclick="highlight(this)">representation</span>
+      <span class="wordbank-chip" onclick="highlight(this)">co-responsibility</span>
+      <span class="wordbank-chip" onclick="highlight(this)">legitimacy</span>
+      <span class="wordbank-chip" onclick="highlight(this)">glass ceiling</span>
+      <span class="wordbank-chip" onclick="highlight(this)">affirmative action</span>
+      <span class="wordbank-chip" onclick="highlight(this)">frugal</span>
+      <span class="wordbank-chip" onclick="highlight(this)">democratic deficit</span>
+      <span class="wordbank-chip" onclick="highlight(this)">allyship</span>
+      <span class="wordbank-chip" onclick="highlight(this)">social contract</span>
+      <span class="wordbank-chip" onclick="highlight(this)">insulated</span>
+    </div>
+
+    <div class="gap-fill-text">
+      <strong>1.</strong> Rafael argues that without adequate <input class="gap" id="g1" data-answer="representation" placeholder="________"> in key institutions, democracy suffers a <input class="gap" id="g2" data-answer="democratic deficit" placeholder="________">.
+      <br><br>
+      <strong>2.</strong> Natália explains that qualified Black professionals face a <input class="gap" id="g3" data-answer="glass ceiling" placeholder="________"> maintained by elite social networks, which <input class="gap" id="g4" data-answer="affirmative action" placeholder="________"> in universities alone cannot dismantle.
+      <br><br>
+      <strong>3.</strong> Flávia describes the digital tool as a "<input class="gap" id="g5" data-answer="frugal" placeholder="________"> technology approach" because it allows leaders to engage with sensitive topics privately.
+      <br><br>
+      <strong>4.</strong> Rafael wants to move corporate partners beyond <input class="gap" id="g6" data-answer="allyship" placeholder="________"> toward <input class="gap" id="g7" data-answer="co-responsibility" placeholder="________">, which requires structural changes in their organisations.
+      <br><br>
+      <strong>5.</strong> Natália warns that when the State loses its role as a guarantor of rights, the <input class="gap" id="g8" data-answer="social contract" placeholder="________"> breaks down and the rule of law loses <input class="gap" id="g9" data-answer="legitimacy" placeholder="________">.
+      <br><br>
+      <strong>6.</strong> The team notes that many policymakers are <input class="gap" id="g10" data-answer="insulated" placeholder="________"> from the realities faced by marginalised communities.
+    </div>
+
+    <div>
+      <button class="check-btn" onclick="checkGaps()">✓ Check My Answers</button>
+      <button class="reset-btn" onclick="resetGaps()">↺ Reset</button>
+    </div>
+    <div class="score-box" id="gap-score">
+      <div class="score-num" id="gap-score-num">—</div>
+      <div>
+        <div style="font-weight:600; font-size:.95rem;">Your Score</div>
+        <div class="score-label" id="gap-score-msg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════ READING & VOCAB ════════════ -->
+  <section id="reading" class="tab-panel">
+    <h2 class="section-title">Reading &amp; Vocabulary</h2>
+    <p class="section-subtitle">Read the short article below, then test your vocabulary knowledge with an interactive multiple-choice quiz. All vocabulary items appear in or are closely related to your reference documents.</p>
+
+    <div class="info-chips">
+      <span class="chip amber">Short Article</span>
+      <span class="chip">Vocabulary Quiz</span>
+      <span class="chip green">10 Questions</span>
+    </div>
+
+    <div class="card" style="border-left: 4px solid var(--amber); padding-bottom: 1.8rem;">
+      <div class="card-label">Reading — The Myth That Persists: Racial Democracy and the Unfinished Republic</div>
+      <div class="article-body">
+        <p>Brazil's <span class="highlight">racial democracy</span> — the idea that the country developed as a uniquely harmonious interracial society — was first articulated as a political aspiration in the 1950s. Black activists and intellectuals embraced it as a <span class="highlight">benchmark</span>, a standard against which to measure the State's commitment to genuine inclusion. It was never, in its original form, a claim that racism did not exist; rather, it was a promise that it <em>should not</em>.</p>
+        <p>That promise was broken by the military coup of 1964. What had been a rallying ideal became, in the hands of the authoritarian State, an <span class="highlight">ideological weapon</span>. The military regime used the rhetoric of racial harmony to deny the existence of racism, to suppress the rising "Negritude" movement, and to silence critics who pointed to the <span class="highlight">disproportionate</span> violence and poverty experienced by Black Brazilians. Internationally, the myth served to burnish Brazil's image — particularly in contrast to the legal segregation visible in the United States and South Africa — through a framework scholars later called "luso-tropicalism."</p>
+        <p>The sociologist Florestan Fernandes was among the first to formally denounce the myth in 1964, arguing that racial democracy had become a mechanism for concealing what he called the "aristocratic" defence of white privilege. From then on, the Black movement increasingly adopted the language of demystification: the myth was not merely false — it was <span class="highlight">functionally oppressive</span>, providing cover for a system of organised social, economic, and political subordination.</p>
+        <p>Today, this <span class="highlight">structural racism</span> manifests most clearly in statistics that are difficult to ignore: 56% of Brazil's population is Black, Pardo, or Indigenous, yet women of colour hold only 0.4% of top executive positions. One young Black person is killed every 23 minutes. And while 91% of Brazilians acknowledge that the country is racist, only 3% admit personal prejudice — a phenomenon researchers describe as "racism without racists," enabled by the enduring legacy of the myth.</p>
+        <p>The path forward, civil society organisations like <em>Pacto pela Democracia</em> argue, requires more than symbolic <span class="highlight">allyship</span>. It demands what they call <span class="highlight">co-responsibility</span> — active, shared ownership of the task of dismantling the colonial architecture that still defines Brazilian institutions. This includes advocating for racially <span class="highlight">literate</span> courts, implementing Laws 10.639 and 11.645 in full, and reforming labour conditions that reproduce economic exclusion. The "Second Abolition," as this project has come to be called, remains unfinished.</p>
+      </div>
+
+      <div class="glossary">
+        <h4>📖 Key Vocabulary from the Text</h4>
+        <dl>
+          <dt>benchmark</dt><dd>a standard used to evaluate or compare something</dd>
+          <dt>ideological weapon</dt><dd>a belief or narrative used strategically to control or suppress</dd>
+          <dt>disproportionate</dt><dd>larger or smaller than expected relative to something else</dd>
+          <dt>functionally oppressive</dt><dd>causing harm through its practical effects, even if not explicitly stated as harmful</dd>
+          <dt>structural racism</dt><dd>racism embedded in institutions, laws, and social systems rather than individual attitudes</dd>
+          <dt>allyship</dt><dd>passive support for a marginalised group, often without sharing risk or responsibility</dd>
+          <dt>co-responsibility</dt><dd>active, shared accountability for creating change</dd>
+          <dt>literate (racially)</dt><dd>having knowledge and awareness of how race and racism operate in society</dd>
+          <dt>demystification</dt><dd>the process of exposing something previously hidden or falsely presented</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 style="font-family:'Fraunces',serif; font-size:1.15rem; margin-bottom:1.2rem;">Vocabulary Quiz — 10 Questions</h3>
+    <p style="font-size:.85rem; color:var(--slate); margin-bottom:1.5rem; line-height:1.6;">Click on the option you think is correct. Feedback appears immediately after each selection.</p>
+
+    <div id="mcq-container">
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q1.</span> The word <strong>"benchmark"</strong> in the text most closely means:</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 1)"><span class="opt-letter">A</span> A physical marker on a building</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 1)"><span class="opt-letter">B</span> A reference standard for measuring progress or quality</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 1)"><span class="opt-letter">C</span> A type of legal contract between parties</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 1)"><span class="opt-letter">D</span> A historical document from the 1950s</div>
+        </div>
+        <div class="mcq-feedback" id="fb1"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q2.</span> Which sentence best describes <strong>"structural racism"</strong> as used in the text?</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 2)"><span class="opt-letter">A</span> Racism caused by individual prejudice and personal dislike</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 2)"><span class="opt-letter">B</span> Racism that only exists in rural areas of Brazil</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 2)"><span class="opt-letter">C</span> Racism embedded in institutions and systems, maintaining inequality even without explicit prejudice</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 2)"><span class="opt-letter">D</span> Racism that has been formally eliminated by law but informally persists</div>
+        </div>
+        <div class="mcq-feedback" id="fb2"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q3.</span> According to the text, the phrase <strong>"racism without racists"</strong> refers to:</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 3)"><span class="opt-letter">A</span> A country where no one holds racist beliefs</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 3)"><span class="opt-letter">B</span> A situation where systemic racism continues even though most individuals deny being personally prejudiced</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 3)"><span class="opt-letter">C</span> Racism that is directed at objects rather than people</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 3)"><span class="opt-letter">D</span> A legal concept used in Brazilian courts</div>
+        </div>
+        <div class="mcq-feedback" id="fb3"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q4.</span> The word <strong>"disproportionate"</strong> (paragraph 2) is closest in meaning to:</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 4)"><span class="opt-letter">A</span> Equal and fair</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 4)"><span class="opt-letter">B</span> Very small in comparison</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 4)"><span class="opt-letter">C</span> Out of proportion; unequally large or severe relative to what would be expected</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 4)"><span class="opt-letter">D</span> Exactly matching the percentage of the population</div>
+        </div>
+        <div class="mcq-feedback" id="fb4"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q5.</span> What is the key difference between <strong>"allyship"</strong> and <strong>"co-responsibility"</strong> as described in the article?</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 5)"><span class="opt-letter">A</span> Allyship involves financial donations; co-responsibility involves volunteering</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 5)"><span class="opt-letter">B</span> Allyship is passive support, while co-responsibility involves actively sharing ownership of structural change</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 5)"><span class="opt-letter">C</span> Co-responsibility is a legal term; allyship is informal</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 5)"><span class="opt-letter">D</span> They are synonymous in the text</div>
+        </div>
+        <div class="mcq-feedback" id="fb5"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q6.</span> The expression <strong>"ideological weapon"</strong> (paragraph 2) suggests that the myth of racial democracy was used:</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 6)"><span class="opt-letter">A</span> To inspire Black communities to fight for their rights</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 6)"><span class="opt-letter">B</span> As a neutral description of Brazilian society</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 6)"><span class="opt-letter">C</span> Strategically to deny racism and suppress resistance</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 6)"><span class="opt-letter">D</span> To promote military values during the dictatorship</div>
+        </div>
+        <div class="mcq-feedback" id="fb6"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q7.</span> A <strong>"glass ceiling"</strong> (as used in the Listening transcript and related documents) refers to:</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 7)"><span class="opt-letter">A</span> A transparent roof used in modern office buildings</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 7)"><span class="opt-letter">B</span> A formal law that restricts certain groups from promotion</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 7)"><span class="opt-letter">C</span> An invisible barrier that prevents marginalised groups from advancing to leadership positions</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 7)"><span class="opt-letter">D</span> A corporate diversity policy that has failed</div>
+        </div>
+        <div class="mcq-feedback" id="fb7"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q8.</span> The phrase <strong>"democratic deficit"</strong> means:</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 8)"><span class="opt-letter">A</span> A financial problem affecting democratic governments</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 8)"><span class="opt-letter">B</span> A gap between the ideals of democracy and its actual functioning, often due to exclusion or lack of representation</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 8)"><span class="opt-letter">C</span> A reduction in the number of elections held each year</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 8)"><span class="opt-letter">D</span> A situation in which there are too many political parties</div>
+        </div>
+        <div class="mcq-feedback" id="fb8"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q9.</span> What does it mean for a judiciary to be <strong>"racially literate"</strong>, according to the reading text and supporting documents?</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 9)"><span class="opt-letter">A</span> It means judges are required to speak multiple languages</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 9)"><span class="opt-letter">B</span> It means the judiciary only hires Black judges</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 9)"><span class="opt-letter">C</span> It means the judiciary understands how race and racism function in society and applies that understanding in its decisions</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 9)"><span class="opt-letter">D</span> It refers to a certification exam that judges must pass</div>
+        </div>
+        <div class="mcq-feedback" id="fb9"></div>
+      </div>
+
+      <div class="mcq-item">
+        <div class="mcq-q"><span class="q-label">Q10.</span> The term <strong>"social contract"</strong> (as used in the Listening section) refers to:</div>
+        <div class="mcq-options">
+          <div class="mcq-option" onclick="checkMCQ(this, false, 10)"><span class="opt-letter">A</span> A written agreement between NGOs and government agencies</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 10)"><span class="opt-letter">B</span> A type of employment contract for social workers</div>
+          <div class="mcq-option" onclick="checkMCQ(this, true, 10)"><span class="opt-letter">C</span> The implicit agreement between citizens and the State, in which the State provides protection and rights in exchange for civic cooperation</div>
+          <div class="mcq-option" onclick="checkMCQ(this, false, 10)"><span class="opt-letter">D</span> A formal legal document signed during Brazil's constitutional assembly</div>
+        </div>
+        <div class="mcq-feedback" id="fb10"></div>
+      </div>
+
+    </div>
+
+    <div class="score-box" id="mcq-score">
+      <div class="score-num" id="mcq-score-num">—</div>
+      <div>
+        <div style="font-weight:600; font-size:.95rem;">Quiz Score</div>
+        <div class="score-label" id="mcq-score-msg"></div>
+      </div>
+    </div>
+    <button class="reset-btn" onclick="resetMCQ()" style="margin-top:1rem;">↺ Reset Quiz</button>
+  </section>
+
+  <!-- ════════════ WRITING ════════════ -->
+  <section id="writing" class="tab-panel">
+    <h2 class="section-title">Writing Practice</h2>
+    <p class="section-subtitle">A real-world writing task based on NGO communication needs. Read the scenario carefully, consult the phrase bank, and compose your email in the editor below.</p>
+
+    <div class="info-chips">
+      <span class="chip amber">Formal Email</span>
+      <span class="chip">Funder Communication</span>
+      <span class="chip green">200–280 words</span>
+    </div>
+
+    <div class="scenario-box">
+      <div class="s-label">Writing Scenario</div>
+      <h3>Quarterly Update Email to an International Funder</h3>
+      <p>You are the Advocacy Coordinator at <em>Pacto pela Democracia</em>. You are writing to Dr. Amara Fischer, Programme Officer at the <em>European Foundation for Democracy and Inclusion</em> (Berlin), who funds your racial literacy programme.</p>
+      <p>Your email must:</p>
+      <ul>
+        <li>Open with a professional greeting and brief context</li>
+        <li>Report one key achievement (e.g. 3,000+ users of the digital literacy tool in Month 1)</li>
+        <li>Acknowledge one challenge (e.g. institutional resistance from a government partner)</li>
+        <li>Outline the plan for next quarter (e.g. launching a corporate co-responsibility workshop series)</li>
+        <li>Close with a request (e.g. approval for a budget reallocation of 15%)</li>
+        <li>Use a professional but warm tone appropriate for an existing partnership</li>
+      </ul>
+    </div>
+
+    <div class="phrase-bank">
+      <h4>💬 Useful Phrases for Formal NGO Writing</h4>
+      <div class="phrase-cat">
+        <h5>Opening / Context</h5>
+        <div class="phrase-chips">
+          <span class="phrase-chip">I hope this email finds you well.</span>
+          <span class="phrase-chip">I am writing to provide an update on…</span>
+          <span class="phrase-chip">As we approach the end of Q3, I wanted to share…</span>
+          <span class="phrase-chip">Thank you for your continued support of…</span>
+        </div>
+      </div>
+      <div class="phrase-cat">
+        <h5>Reporting Achievements</h5>
+        <div class="phrase-chips">
+          <span class="phrase-chip">We are pleased to report that…</span>
+          <span class="phrase-chip">A key milestone this quarter was…</span>
+          <span class="phrase-chip">The data confirms that…</span>
+          <span class="phrase-chip">This represents a significant step toward…</span>
+        </div>
+      </div>
+      <div class="phrase-cat">
+        <h5>Acknowledging Challenges</h5>
+        <div class="phrase-chips">
+          <span class="phrase-chip">One challenge we encountered was…</span>
+          <span class="phrase-chip">Although progress has been made, we note that…</span>
+          <span class="phrase-chip">Due to [reason], we were unable to fully achieve…</span>
+          <span class="phrase-chip">We have identified the following corrective measures…</span>
+        </div>
+      </div>
+      <div class="phrase-cat">
+        <h5>Next Quarter Plans</h5>
+        <div class="phrase-chips">
+          <span class="phrase-chip">In the coming quarter, we plan to…</span>
+          <span class="phrase-chip">Our priority for Q4 is…</span>
+          <span class="phrase-chip">We aim to consolidate these gains by…</span>
+          <span class="phrase-chip">Building on this momentum, we will…</span>
+        </div>
+      </div>
+      <div class="phrase-cat">
+        <h5>Requests &amp; Closing</h5>
+        <div class="phrase-chips">
+          <span class="phrase-chip">We would appreciate your approval for…</span>
+          <span class="phrase-chip">Could you please confirm whether…?</span>
+          <span class="phrase-chip">Please do not hesitate to contact me if…</span>
+          <span class="phrase-chip">We look forward to your feedback.</span>
+          <span class="phrase-chip">Warm regards,</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="email-template">
+      <div class="email-header-bar">
+        <div class="email-field">
+          <label>To:</label>
+          <input type="text" placeholder="Dr. Amara Fischer — a.fischer@efdi.eu">
+        </div>
+        <div class="email-field">
+          <label>From:</label>
+          <input type="text" placeholder="Your name and email address">
+        </div>
+        <div class="email-field">
+          <label>Subject:</label>
+          <input type="text" placeholder="Write your subject line here…">
+        </div>
+      </div>
+      <div class="email-body-area">
+        <textarea placeholder="Write your email here. Aim for 200–280 words. Use the phrase bank above for support.
+
+Dear Dr. Fischer,
+
+[Your opening…]
+
+[Achievement…]
+
+[Challenge…]
+
+[Next quarter plans…]
+
+[Request and closing…]
+
+Warm regards,
+[Your name]
+Advocacy Coordinator, Pacto pela Democracia"></textarea>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="card" style="border-left:4px solid var(--sage);">
+      <div class="card-label">Self-Assessment Checklist</div>
+      <h3>Before you submit or share your email, check:</h3>
+      <ul>
+        <li>✅ Does the subject line clearly indicate the purpose of the email?</li>
+        <li>✅ Is the greeting appropriate for a formal but established partnership?</li>
+        <li>✅ Have you included all five required elements (achievement, challenge, plan, request, closing)?</li>
+        <li>✅ Did you use specific data or examples rather than vague language?</li>
+        <li>✅ Is the tone professional but not cold? Does it reflect a genuine partnership?</li>
+        <li>✅ Are your sentences clear and not overly long? (B1 target: one idea per sentence)</li>
+        <li>✅ Have you used at least three phrases from the phrase bank?</li>
+        <li>✅ Is your word count between 200 and 280 words?</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:1.2rem;">
+      <div class="card-label">Language Extension</div>
+      <h3>Formal vs. Informal: Spot the Difference</h3>
+      <p>Rewrite these informal phrases in a formal register suitable for an email to a funder:</p>
+      <ul style="margin-top:.6rem;">
+        <li>❌ "Things didn't go well this quarter." → <em>How would you say this formally?</em></li>
+        <li>❌ "We got a lot of users on our app." → <em>How would you say this formally?</em></li>
+        <li>❌ "Can you say yes to our budget change?" → <em>How would you say this formally?</em></li>
+        <li>❌ "We're going to do a workshop for companies next." → <em>How would you say this formally?</em></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // ── TAB NAVIGATION ──
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── WORD BANK HIGHLIGHT ──
+  function highlight(el) {
+    document.querySelectorAll('.wordbank-chip').forEach(c => c.style.background = '');
+    el.style.background = 'var(--sage)';
+  }
+
+  // ── GAP FILL ──
+  function normalise(str) {
+    return str.trim().toLowerCase().replace(/[-–]/g, ' ').replace(/\s+/g, ' ');
+  }
+
+  function checkGaps() {
+    const gaps = document.querySelectorAll('.gap');
+    let correct = 0;
+    gaps.forEach(g => {
+      g.classList.remove('correct', 'wrong');
+      const userVal = normalise(g.value);
+      const answer  = normalise(g.dataset.answer);
+      if (userVal === answer) {
+        g.classList.add('correct');
+        correct++;
+      } else {
+        g.classList.add('wrong');
+        if (!g.value.trim()) g.value = g.dataset.answer;
+      }
+    });
+    const total = gaps.length;
+    const scoreBox = document.getElementById('gap-score');
+    const scoreNum = document.getElementById('gap-score-num');
+    const scoreMsg = document.getElementById('gap-score-msg');
+    scoreNum.textContent = correct + '/' + total;
+    scoreMsg.textContent = correct === total
+      ? 'Perfect score! Excellent vocabulary recall.' :
+      correct >= total * .7
+      ? 'Good work! Review the highlighted gaps.' :
+      'Keep practising — revisit the transcript and try again.';
+    scoreBox.classList.add('show');
+  }
+
+  function resetGaps() {
+    document.querySelectorAll('.gap').forEach(g => {
+      g.value = '';
+      g.classList.remove('correct', 'wrong');
+    });
+    document.getElementById('gap-score').classList.remove('show');
+    document.querySelectorAll('.wordbank-chip').forEach(c => c.style.background = '');
+  }
+
+  // ── MCQ ──
+  const mcqState = {};
+  const feedbackText = {
+    true:  ['Correct! Well done.', 'Exactly right!', 'That\'s correct!', 'Great choice!', 'You got it!'],
+    false: ['Not quite — review the glossary or article.', 'Try reading the relevant paragraph again.', 'Incorrect — the correct answer has been highlighted.']
+  };
+
+  function checkMCQ(el, isCorrect, qNum) {
+    if (mcqState[qNum]) return;
+    mcqState[qNum] = true;
+
+    const siblings = el.parentElement.querySelectorAll('.mcq-option');
+    el.classList.add(isCorrect ? 'correct-ans' : 'wrong-ans');
+    siblings.forEach(s => {
+      if (s !== el) s.classList.add('dimmed');
+    });
+
+    const fb = document.getElementById('fb' + qNum);
+    fb.classList.add('show');
+    const pool = isCorrect ? feedbackText.true : feedbackText.false;
+    fb.textContent = pool[Math.floor(Math.random() * pool.length)];
+    fb.classList.add(isCorrect ? 'ok' : 'no');
+
+    // Update score
+    const answered = Object.keys(mcqState).length;
+    const correctCount = Object.values(mcqState).filter(v => v === true).length;
+    // Track correctness per question
+    mcqState['_' + qNum] = isCorrect;
+    const corrects = Object.keys(mcqState).filter(k => k.startsWith('_') && mcqState[k]).length;
+
+    if (answered === 10) {
+      const box = document.getElementById('mcq-score');
+      document.getElementById('mcq-score-num').textContent = corrects + '/10';
+      document.getElementById('mcq-score-msg').textContent =
+        corrects === 10 ? 'Outstanding! All answers correct.' :
+        corrects >= 7  ? 'Strong result! Keep building that vocabulary.' :
+        corrects >= 5  ? 'Halfway there — re-read the glossary section.' :
+        'Review the article and try the exercise again.';
+      box.classList.add('show');
+    }
+  }
+
+  function resetMCQ() {
+    Object.keys(mcqState).forEach(k => delete mcqState[k]);
+    document.querySelectorAll('.mcq-option').forEach(o => {
+      o.classList.remove('correct-ans', 'wrong-ans', 'dimmed', 'selected');
+    });
+    document.querySelectorAll('.mcq-feedback').forEach(f => {
+      f.classList.remove('show', 'ok', 'no');
+      f.textContent = '';
+    });
+    document.getElementById('mcq-score').classList.remove('show');
+  }
+</script>
+</body>
+</html>
